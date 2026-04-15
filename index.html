@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Gửi bé yêu của anh ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to top right, #ffd1dc, #ffe6f0);
+      font-family: Arial, sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+h1 {
+  margin-top: 80px;
+  color: #ff4d6d;
+}
+
+.box {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  width: 320px;
+  margin: 30px auto;
+  box-shadow: 0 0 15px rgba(255, 105, 135, 0.5);
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+button:hover {
+  background: #ff1f4b;
+}
+
+#msg {
+  margin-top: 20px;
+  font-size: 18px;
+  color: #333;
+}
+
+/* hiệu ứng tim rơi */
+.heart {
+  position: fixed;
+  top: -10px;
+  color: red;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+
+  </style>
+</head>
+
+<body>
+
+  <h1>Gửi bé yêu của anh 💖</h1>
+
+  <div class="box">
+    <p>
+      Anh biết hôm nay bé đang buồn...<br><br>
+      Có những thứ không ổn lắm,<br>
+      nhưng bé không hề một mình đâu.<br><br>
+      Anh luôn ở đây với bé ❤️
+    </p>
+
+
+<button onclick="showLove()">Bấm vào đây đi 🥺</button>
+
+<div id="msg"></div>
+
+
+  </div>
+
+  <!-- nhạc nền -->
+
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    let messages = [
+      "Anh thương bé nhiều lắm ❤️",
+      "Có anh ở đây rồi, đừng lo nha 🫶",
+      "Buồn chút thôi rồi mình lại cười nha 😊",
+      "Anh vẫn luôn ở đây bên bé nè 💕",
+      "Nếu bé đọc được tin nhắn này thì hãy đi xuống dưới công ty nhé!!!"
+    ];
+
+    function showLove() {
+      let i = Math.floor(Math.random() * messages.length);
+      document.getElementById("msg").innerText = messages[i];
+    }
+
+    // tạo tim rơi
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerText = "❤️";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
